@@ -2,6 +2,17 @@ vim.api.nvim_set_keymap("n", "j", "gj", { noremap = true, silent = true })
 vim.api.nvim_set_keymap("n", "k", "gk", { noremap = true, silent = true })
 vim.keymap.set({ "n", "v" }, "H", "^", { noremap = true, silent = true })
 vim.keymap.set({ "n", "v" }, "L", "g_", { noremap = true, silent = true })
+vim.keymap.set("n", "<leader>fp", function()
+	if vim.g.vscode then
+		require("vscode").action("workbench.action.files.copyPathOfActiveFile")
+		return
+	end
+
+	local path = vim.api.nvim_buf_get_name(0)
+	if vim.bo.buftype == "" and path ~= "" then
+		vim.fn.setreg("+", path, "c")
+	end
+end, { desc = "Copy file path" })
 if vim.g.vscode then
 	-- https://github.com/vscode-neovim/vscode-multi-cursor.nvim?tab=readme-ov-file
 	local map = vim.keymap.set
